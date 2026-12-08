@@ -20,7 +20,7 @@ test("publishes only a closed private-systems notice", async () => {
 
 test("blocks crawlers and replaces legacy routes with the notice", async () => {
   assert.equal(await publicFile("robots.txt"), "User-agent: *\nDisallow: /\n");
-  assert.equal(await publicFile("_redirects"), "/privacy /privacy.html 200\n/* /index.html 200\n");
+  assert.equal(await publicFile("_redirects"), "/* /index.html 200\n");
 });
 
 test("publishes the Plaid bank-connection privacy policy at /privacy", async () => {
